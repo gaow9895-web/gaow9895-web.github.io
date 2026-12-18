@@ -1,0 +1,17 @@
+:root{--serif:"Songti SC",SimSun,"Noto Serif CJK SC",serif;--sans:"PingFang SC","Microsoft Yahei",sans-serif}
+body,button{font-family:var(--sans)}
+.selection__title,.detail-title,.editorial-identity strong{letter-spacing:.02em;line-height:1.23;font-family:var(--serif);font-weight:650}
+.selection__title{font-size:clamp(20px,2.3vw,34px)}
+.detail-title{font-size:clamp(22px,3vw,46px)}
+.detail-deck{font:clamp(16px,1.15vw,18px)/1.8 var(--sans);margin-top:14px;letter-spacing:0}
+.meta-list{margin:15px 0 0}.meta-list>div{padding:7px 0}
+.detail-panel{max-height:88vh;scrollbar-width:thin;padding:10px 4px;overflow-y:auto}
+.detail-controls{margin-top:10px;display:flex;gap:12px;flex-wrap:wrap}.detail-buttons{gap:18px}
+.page-navigation{margin-top:12px}.markers{gap:3px}.marker{width:19px}.marker::before{width:12px}.marker[aria-current=true]::before{width:19px;background:#ffcf87}
+.microcopy,.selection__note,.text-button,.page-status strong,.page-status span,.meta-list dd,.meta-list dt{font-family:var(--sans);letter-spacing:.035em;font-size:14px;line-height:1.5}
+.counter{white-space:nowrap}.selection{grid-template-columns:auto 1fr}.selection__note{margin-top:4px}
+.works{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.works button{padding:10px 17px;border:1px solid #ffcf87;border-radius:23px;color:#ffe7c3;background:#182338;cursor:pointer;font-size:14px}.works button:first-child{background:#ffd394;color:#282130}.works button[hidden]{display:none}
+.mode-detail .editorial-header{display:none}#close-detail{position:absolute;top:4px;right:4px}
+@media(max-width:1000px){.meta-list,.index-nav,.detail-controls .microcopy{display:none}.browse-ui{grid-template-columns:1fr auto}}
+@media(max-width:820px){.detail-panel{top:auto;bottom:0;left:4%;right:4%;width:92%;max-height:46vh;padding:8px 4px 15px}.mode-detail .detail-panel{transform:none}.detail-title{font-size:22px}.detail-deck{margin:6px 0;line-height:1.5;font-size:14px}.detail-controls,.works,.page-navigation{margin-top:7px}.detail-panel .eyebrow{display:none}.works button{padding:6px 12px}.selection{grid-template-columns:auto auto}.selection__title{font-size:23px}}
+@media(max-width:560px){.editorial-identity strong{font-size:15px}.browse-actions{grid-column:1/-1}.editorial-identity span{display:none}}
