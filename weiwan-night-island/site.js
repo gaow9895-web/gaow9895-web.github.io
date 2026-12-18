@@ -134,14 +134,15 @@ document.addEventListener('keydown',e=>{if(!pop.open&&$('.readerpic')&&['ArrowRi
 function games(vr){return wrap(tabs([['games','游戏设计'],['vr','VR 舞蹈']],vr?1:0)+'<div class="split">'+photo(vr?'vr':'main-interface',vr?'实机场景':'游戏主界面')+'<div>'+head(vr?'舞俑·时空回廊':'龙山猎药行',vr?'VR 游戏　 /　 沉浸舞蹈':'游戏设计　 /　 主策 · 主美')+'<p>'+(vr?'从西汉陶绕襟衣女舞俑出发，在火星基地与汉镇之间寻找部件，体验舞蹈与修复。':'从一株草药，走进整座山林。通过采集、探索与任务设计，把课程内容转化为游戏体验。')+'</p>'+play(vr?'vr':'game','观看实机演示')+'</div></div>'+(vr?grid([['部件收集','探索两种时空，寻找与舞俑相关的部件。'],['踏鼓体感','跟随节奏踏鼓，用身体动作体验舞蹈。'],['三维拼装','将收集到的部件重新组合，观察舞俑的姿态与服饰。']].map(([s,p])=>'<article><h3>'+s+'</h3><p>'+p+'</p></article>')):gallery(['scene-concept','character-design','prop-assets','core-system','environment-translation','blueprint-optimization','user-persona'],['场景概念','角色设定','道具设计','玩法循环','环境转译','蓝图优化','用户画像'])+head('项目展板')+gallery([1,2,3,4].map(i=>'board-'+i),['展板一','展板二','展板三','展板四'],4)))}
 function post(pr){return wrap(head(pr?'剪辑与调色':'动态海报',pr?'PREMIERE PRO　 /　 课程练习':'AFTER EFFECTS　 /　 字体与节奏')+tabs([['post','AE 动态海报'],['post/pr','Pr 剪辑与调色']],pr?1:0)+grid((pr?[[83,'83v2','影视素材再剪辑 · 01:06'],[86,'86v3','荷花调色练习 · 00:17']]:[[30,30,'个人练习 · 4.56 秒'],[31,31,'课堂练习 · 3.16 秒']]).map(([k,q,s])=>'<button class="tile" data-video="'+k+'">'+img(q,s)+'<span>▶　'+s+'</span></button>'),2,'contain')+(pr?gallery(['86v1','86v3'],['调色过程 · 00:03','调色过程 · 00:09'],2):''))}
 function drawing(){return wrap(head('寻梦桃源','PHOTOSHOP　 /　 手绘海报与分格线稿')+'<div class="split contain portrait">'+photo(93,'手绘海报')+gallery([91,92,89,90],['线稿 01','线稿 02','线稿 03','线稿 04'],2,'contain portrait compact')+'</div>')}
-const resumeLink='<a href="resume.pdf" download="高维婉_个人简历_UE版.pdf" class="btn cv-save">下载简历 PDF　↓</a>';
+const resumeImage = '<img src="m/resume.webp?v=7b1eddc7" alt="高维婉的个人简历">';
+const resumeLink='<a href="resume.pdf?v=7b1eddc7" download="高维婉_个人简历.pdf" class="btn cv-save">下载简历 PDF　↓</a>';
 function harbor(){
  const channels=[['邮箱','1634089078@qq.com','mailto:1634089078@qq.com'],['微信','weiwanna04',''],['手机','18780293060','tel:18780293060']];
  return `<section class="harbor">
   <div class="mail">
    <button type="button" class="letter" data-resume aria-label="拆开信封，查看高维婉的完整简历" aria-haspopup="dialog">
     <span class="mail-back"></span>
-    <span class="mail-paper">${img('resume','高维婉的个人简历',false)}</span>
+    <span class="mail-paper">${resumeImage}</span>
     <span class="pocket" aria-hidden="true">
      <span class="mail-art"></span>
      <span class="mail-type"><small>PORTFOLIO　/　2026</small><b>小岛来信</b><span>高维婉　·　个人简历</span></span>
@@ -164,7 +165,7 @@ function harbor(){
 }
 function readResume(){
  pop.innerHTML=`<div class="cv-top"><b id="cv-title">高维婉 · 个人简历</b>${resumeLink}<button data-close aria-label="关闭简历" autofocus>关闭　×</button></div>
- <div class="cv-window" tabindex="0" aria-label="简历内容，可滚动阅读">${img('resume','高维婉个人简历，含 Unreal Engine（UE）场景搭建与蓝图交互、AIGC 影像创作及项目经历',false)}</div>
+ <div class="cv-window" tabindex="0" aria-label="简历内容，可滚动阅读">${resumeImage}</div>
  <div class="cv-adjust"><button data-cv-minus aria-label="缩小简历">−</button><button data-cv-fit>适应宽度</button><button data-cv-plus aria-label="放大简历">＋</button></div>`;
  pop.setAttribute('aria-labelledby','cv-title');
  const q=s=>pop.querySelector(s),box=q('.cv-window'),pic=q('img'),fit=q('[data-cv-fit]');
